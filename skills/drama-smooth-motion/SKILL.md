@@ -49,7 +49,8 @@ Klip berikutnya wajib dibuka dari keadaan akhir itu, kata demi kata.
 
 - Jika aksinya bersambung, perpanjang dari **video sebelumnya** (bukan dari frame terakhirnya) dan buka prompt dengan "Continue seamlessly from the previous video".
 - Lampirkan referensi karakter di setiap klip lanjutan, termasuk untuk karakter yang sudah ada di layar.
-- Rasio aspek sama untuk seluruh rangkaian klip.
+- Rasio aspek default adalah vertikal 9:16 dan harus sama untuk seluruh rangkaian klip. Pakai rasio lain hanya jika user memintanya.
+- Gambar awal atau keyframe juga dibuat 9:16, karena klip yang dimulai dari gambar cenderung mengikuti bentuk gambarnya.
 - Lebih baik sedikit perpanjangan yang agak panjang daripada banyak perpanjangan pendek, karena tiap perpanjangan menambah pergeseran warna, wajah, dan suara.
 
 ### 5. Gerak natural
@@ -81,7 +82,7 @@ Klip berikutnya wajib dibuka dari keadaan akhir itu, kata demi kata.
 
 ## Alur kerja
 
-1. **Kartu Adegan.** Sebelum membuat klip pertama, tulis: lokasi, denah posisi awal, daftar karakter beserta referensinya, pakaian, properti, pencahayaan, rasio aspek. Tunjukkan ke user dan minta persetujuan.
+1. **Kartu Adegan.** Sebelum membuat klip pertama, tulis: lokasi, denah posisi awal, daftar karakter beserta referensinya, pakaian, properti, pencahayaan, rasio aspek (default 9:16 vertikal). Tunjukkan ke user dan minta persetujuan.
 2. **Pecah jadi klip.** Bagi adegan menjadi klip sekitar 10 detik. Tiap klip punya satu aksi utama dan KEADAAN AKHIR.
 3. **Tulis prompt** dengan templat di bawah.
 4. **Generate satu klip dulu**, lalu periksa dengan daftar cek. Jangan membuat semua klip sekaligus sebelum klip pertama lolos.
@@ -100,7 +101,7 @@ Prompt video ditulis dalam Bahasa Inggris, satu paragraf mengalir:
 [CAHAYA & SUASANA] Sumber cahaya nyata, waktu, mood.
 [DIALOG] Nama says: "..."
 [SUARA] Sumber suara; no background music.
-[PENUTUP] Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. [rasio aspek] aspect ratio.
+[PENUTUP] Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. In exactly 9:16 vertical aspect ratio.
 ```
 
 ## Format keluaran per scene
@@ -117,13 +118,13 @@ KEADAAN AKHIR: posisi, pose, arah pandang, properti, kamera
 
 **Scene 1**
 
-PROMPT VIDEO: Dimas from @Image1, a man in a plain grey t-shirt and worn jeans, and Sari from @Image2, a woman in a cream blazer. Medium two-shot inside a small cafe at night. Dimas sits at a wooden table on the left of frame, both hands around a white coffee cup, facing right. Sari stands on the right of frame one step from the table, arms crossed, facing him. Dimas lowers his eyes to the cup, breathes in, then slowly looks up at her. Static camera, one continuous shot, no cuts. Warm light from a hanging lamp above the table. Sari says: "Kamu masih di sini?" Soft rain on the window, a cup touching a saucer, no background music. Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. Vertical 9:16 aspect ratio.
+PROMPT VIDEO: Dimas from @Image1, a man in a plain grey t-shirt and worn jeans, and Sari from @Image2, a woman in a cream blazer. Medium two-shot inside a small cafe at night. Dimas sits at a wooden table on the left of frame, both hands around a white coffee cup, facing right. Sari stands on the right of frame one step from the table, arms crossed, facing him. Dimas lowers his eyes to the cup, breathes in, then slowly looks up at her. Static camera, one continuous shot, no cuts. Warm light from a hanging lamp above the table. Sari says: "Kamu masih di sini?" Soft rain on the window, a cup touching a saucer, no background music. Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. In exactly 9:16 vertical aspect ratio.
 
 KEADAAN AKHIR: Dimas duduk di kiri, dua tangan di cangkir, menatap Sari. Sari berdiri di kanan, satu langkah dari meja, tangan bersedekap. Kamera diam, medium two-shot.
 
 **Scene 2**
 
-PROMPT VIDEO: Continue seamlessly from the previous video. Dimas from @Image1 still sits at the table on the left of frame, both hands around the white coffee cup, looking at Sari. Sari from @Image2 still stands on the right, one step from the table, arms crossed. Sari uncrosses her arms, pulls out the chair across from him, and sits down slowly, ending seated on the right of frame facing Dimas. Slow push-in, one continuous shot, no cuts. Same warm hanging lamp. Dimas says: "Aku menunggumu." Chair legs scraping the floor, soft rain on the window, no background music. Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. Vertical 9:16 aspect ratio.
+PROMPT VIDEO: Continue seamlessly from the previous video. Dimas from @Image1 still sits at the table on the left of frame, both hands around the white coffee cup, looking at Sari. Sari from @Image2 still stands on the right, one step from the table, arms crossed. Sari uncrosses her arms, pulls out the chair across from him, and sits down slowly, ending seated on the right of frame facing Dimas. Slow push-in, one continuous shot, no cuts. Same warm hanging lamp. Dimas says: "Aku menunggumu." Chair legs scraping the floor, soft rain on the window, no background music. Natural real-time speed, no slow motion. Characters keep their positions unless the movement is described. In exactly 9:16 vertical aspect ratio.
 
 KEADAAN AKHIR: Dimas duduk di kiri, tangan di cangkir. Sari duduk di kanan, menghadap Dimas, tangan di atas meja. Kamera medium close two-shot setelah push-in.
 
@@ -135,6 +136,7 @@ KEADAAN AKHIR: Dimas duduk di kiri, tangan di cangkir. Sari duduk di kanan, meng
 - Apakah kecepatan gerak normal, bukan slow motion?
 - Apakah wajah, pakaian, dan properti di tangan tetap sama?
 - Apakah dialog diucapkan oleh karakter yang benar, satu kali?
+- Apakah hasilnya benar-benar 9:16 vertikal?
 
 ## Perbaikan cepat
 
