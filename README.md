@@ -16,7 +16,7 @@ Dialog Bahasa Indonesia, prompt video Bahasa Inggris
 Cara pasang di Muse
 Tempel pesan ini ke Muse, ganti URL dengan alamat repo kamu:
 ```
-Pasang skill dari https://github.com/USERNAME/REPO/tree/main/skills/drama-smooth-motion
+Pasang skill dari https://github.com/herman766hi/drama-smooth-motion/tree/main/skills/drama-smooth-motion
 Baca SKILL.md-nya, periksa dulu apakah aman, simpan sebagai custom skill dengan nama folder drama-smooth-motion, lalu sebutkan kata pemicunya.
 ```
 Cara manual: salin folder `drama-smooth-motion` ke direktori custom skill Muse tanpa mengubah nama foldernya.
